@@ -1,5 +1,4 @@
-#DRAFT DOCUMENTATION
-#NOT UP TO DATE!
+***Note: The documentation of this wiki is currently not up to date!***
 
 #rsimulator
 The rsimulator simulates backend systems and interface/class implementations
