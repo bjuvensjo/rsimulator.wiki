@@ -54,18 +54,19 @@ The Simulator component contains the logic of the rsimulator. Its one public met
 
 where
 
-1. path designates where to recursively search for matching test data, see Test Data
+1. path designates where to recursively search for matching test data, see <a href="#Test Data">Test Data</a>
 2. request is an incoming request, i.e. from a client (via HttpSimulator or X)
 3. contentType parameter specifies the content type of the request, e.g. text/xml or text/html
-4. and the ControllerResponse contains the response String and request-response Properties, see Properties
+4. and the ControllerResponse contains the response String and request-response Properties, see <a href="#Properties">Properties</a>
 
+<a name="Test Data">
 ##Test Data
 ###Structure and Naming
 The test data is stored in ordinary files and folders.
 
 The root folder is the "basePath" configured in rsimulator.properties. The purpose of the basePath is to make it possible to work with independent sets of test data, e.g. one set to be used in development and another one in a demo application.
 
-The folder structure below the basePath have a correspondance to URLs of incoming requests. If for instance the !HttpSimulator recieves a request to !http://localhost:8080/Payment/Domestic it will call the Controller with the path Payment/Domestic. If then the configured basePath is UTV, the Controller will search recursively for test data matching the incoming request in the folder UTV/Payment/Domestic and its subfolders. The purpose of the recursive search is to make it possible to structure the test data. See also Service Versions.
+The folder structure below the basePath have a correspondance to URLs of incoming requests. If for instance the !HttpSimulator recieves a request to !http://localhost:8080/Payment/Domestic it will call the Controller with the path Payment/Domestic. If then the configured basePath is UTV, the Controller will search recursively for test data matching the incoming request in the folder UTV/Payment/Domestic and its subfolders. The purpose of the recursive search is to make it possible to structure the test data. See also <a href="#Service Versions">Service Versions</a>.
 
 The URLs of the incoming requests are - except for host and port - exactly the same as the rsimulator clients use in all environments, including production. This makes staging a quite straightforward task.
 
@@ -75,6 +76,7 @@ The test data files are request-response pairs and optionally also a property fi
 * Response - Exactly the same as the corresponding request file with "Request" replaced with "Response", e.g. !GetDomesticPayment-200806-1-Response.xml, !GetCustomer-200806-01-Response.txt
 * Property - Exactly the same as the corresponding request file with "Request" replaced with "" and the file extension properties, e.g. !GetDomesticPayment-200806-1-.properties, !GetCustomer-200806-01-.properties
 
+<a name="Properties">
 ### Properties
 Each test data request-response pair can optionally be configured with a property file Structure and Naming. Each property is optional. The following properties are supported:
 #### delay
@@ -82,6 +84,7 @@ Delays the response with the specified ms, e.g. delay = 12000. Can be used for s
 #### responseCode
 The response is returned with the specified responseCode, e.g. responseCode = 500. Supported with the http protocol only.
 
+<a name="Service Versions">
 ### Service Versions
 The rsimulator supports different versions of services.
 
