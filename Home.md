@@ -1,3 +1,3 @@
 #rsimulator home
 
-* [[Draft documentation][Draft]]
+* [[Draft documentation|Draft]]
