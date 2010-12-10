@@ -1,3 +1,3 @@
-#rsimulator home
+#rsimulator wiki home
 
 * [[Draft documentation|Draft]]
