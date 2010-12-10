@@ -1,3 +1,5 @@
+#DRAFT DOCUMENTATION NOT UP TO DATE!
+
 #rsimulator
 The rsimulator simulates backend systems and interface/class implementations
 Its primary purpose is to be an easy to use lightweight development tool promoting productivity.
