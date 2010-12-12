@@ -28,6 +28,7 @@ TBD
 TBD
 ###rsimulator.properties vs rsimulator-default.properties
 TBD
+<a name="Cache">
 ###Cache
 TBD
 <a name="Properties">
@@ -54,13 +55,13 @@ The recommendation for URLs incoming requests are - except for host and port - t
 
 The test data files are request-response pairs and optionally also a property file per pair. Such files must be in the same folder and follow the name conventions:
 
-* Request -  ".*Request\\.[a-zA-Z]+$", e.g. !GetDomesticPayment-200806-1-Request.xml, !GetCustomer-200806-01-Request.txt
-* Response - Exactly the same as the corresponding request file with "Request" replaced with "Response", e.g. !GetDomesticPayment-200806-1-Response.xml, !GetCustomer-200806-01-Response.txt
-* Property - Exactly the same as the corresponding request file with "Request" replaced with "" and the file extension properties, e.g. !GetDomesticPayment-200806-1-.properties, !GetCustomer-200806-01-.properties
+* Request -  ".*Request\\.[a-zA-Z]+$", e.g. GetDomesticPayment-200806-1-Request.xml, GetCustomer-200806-01-Request.txt
+* Response - Exactly the same as the corresponding request file with "Request" replaced with "Response", e.g. GetDomesticPayment-200806-1-Response.xml, GetCustomer-200806-01-Response.txt
+* Property - Exactly the same as the corresponding request file with "Request" replaced with "" and the file extension properties, e.g. GetDomesticPayment-200806-1-.properties, GetCustomer-200806-01-.properties
 
 <a name="Versions">
 ### Versions
-The rsimulator-core can be used to support different versions of services, e.g. web services
+The rsimulator-core can be used to support different versions of services, e.g. web services.
 
 Generally, service providers can differentiate service versions by
 
@@ -142,4 +143,4 @@ Some tips for generating test data:
 Of course, above is only tips. Use whatever means that suits the needs the best.
 
 ##Hot deploy
-All changes of test data and configuration are hot deployed. That is, no restart of anything is needed.
+All changes of test data and configuration are hot deployed, unless caching is configured (see  <a href="#Cache">Cache</a>). That is, no restart of anything is needed.
