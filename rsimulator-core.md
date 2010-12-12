@@ -3,7 +3,7 @@ The rsimulator-core encapsulates all core simulation logic.
 
 It is typically used only from other modules of the rsimulator such as [[rsimulator-aop]] and [[rsimulator-http]] that enables simulation through AOP and HTTP respectively.
 
-It should be used if the rsimulator should be extended to support other "protocols", e.g. Socket connections, MQ etc.
+It should be used if the rsimulator should be extended to analogously support other "protocols", e.g. Socket connections, MQ etc.
 
 ##Simulator
 The Simulator interface is the public interface of the rsimulator-code. Its one public method is declared:
@@ -21,7 +21,7 @@ where
 4. contentType is the content type of the request. Currently supported content types are txt and xml
 4. and the SimulatorResponse contains the response String and associated Properties, see see <a href="#Properties">Properties</a>
 
-### Regular expressions
+## Regular expressions
 TBD
 
 ##Configuration
@@ -46,11 +46,11 @@ TBD
 ###Structure and Naming
 The test data is stored in ordinary files and folders.
 
-The root folder is the "basePath" configured in rsimulator.properties. The purpose of the basePath is to make it possible to work with independent sets of test data, e.g. one set to be used in development and another one in a demo application.
+The root folder is the "rootPath". The purpose of the rootPath is to make it possible to work with independent sets of test data, e.g. one set to be used in development and another one in a demo application.
 
-The folder structure below the basePath have a correspondance to URLs of incoming requests. If for instance the !HttpSimulator recieves a request to !http://localhost:8080/Payment/Domestic it will call the Controller with the path Payment/Domestic. If then the configured basePath is UTV, the Controller will search recursively for test data matching the incoming request in the folder UTV/Payment/Domestic and its subfolders. The purpose of the recursive search is to make it possible to structure the test data. See also <a href="#Service Versions">Service Versions</a>.
+The folder structure below the rootPath have a correspondance to URLs (or equivalent, see [[rsimulator-aop]] and [[rsimulator-http]]) of incoming requests. If for instance the rsimulator-http recieves a request to http://localhost:8080/Payment/Domestic it will call the Simulator with the rootRelativePath Payment/Domestic. If then the configured rootPath is DEV, the Simulator will search recursively for test data matching the incoming request in the folder DEV/Payment/Domestic and its subfolders. The purpose of the recursive search is to make it possible to structure the test data. See also <a href="#Service Versions">Service Versions</a>.
 
-The URLs of the incoming requests are - except for host and port - exactly the same as the rsimulator clients use in all environments, including production. This makes staging a quite straightforward task.
+The recommendation for URLs incoming requests are - except for host and port - to use exactly the same as in all environments, including production, i.e. avoid specific configuration. For further information of how this is enabled, see [[rsimulator-http]].
 
 The test data files are request-response pairs and optionally also a property file per pair. Such files must be in the same folder and follow the name conventions:
 
@@ -66,7 +66,7 @@ Generally, service providers can differentiate service versions by
 1. Specific URIs for different versions
 2. Something in the content of the service requests and responses that specifies version
 
-Since different service providers used different strategies and we want to handle versions in a consistent way, the recommendation is to always structure the test data of a service according to URIs in version subfolders. The naming of the subfolder should then follow the version naming of the service provider if such exists. For example, if a service provider uses "1.0" and another provider uses "200806" as version specification, the subfolder names should be "1.0" and "200806" respectively. If no provider convention exists, use the convention "YearMonth" where Year and Month are target release year and month, e.g. "200806".
+Since different service providers uses different strategies and we want to handle versions in a consistent way, the recommendation is to always structure the test data of a service according to URIs in version subfolders. The naming of the subfolder should then follow the version naming of the service provider if such exists. For example, if a service provider uses "1.0" and another provider uses "200806" as version specification, the subfolder names should be "1.0" and "200806" respectively. If no provider convention exists, use the convention "YearMonth" where Year and Month are target release year and month, e.g. "200806".
 
 To give some concrete examples:
 
@@ -77,9 +77,9 @@ To give some concrete examples:
 All test data files should be UTF-8 encoded.
 
 ###Request Matching
-The Simulator recursively searches for a test data request matching the incoming request in the rootPath+rootRealtivePath folder and its subfolders. The response paired with the **first** matching request will be returned.
+The rsimulator-core recursively searches for a test data request matching the incoming request in the rootPath+rootRealtivePath folder and its subfolders. The response paired with the **first** matching request will be returned.
 
-The rsimulator supports regular expressions in the test data request. e.g. an incoming request
+The rsimulator-core supports regular expressions in the test data request. e.g. an incoming request
 
 ```xml    
     <Request>
@@ -104,7 +104,7 @@ Except for regular expressions and non-relevant spaces in XML documents, the mat
 *Use regular expression wildcard with some caution...*
 
 ###Response Replacement
-The rsimulator support regular expression groups, e.g. an incoming request
+The rsimulator-core supports regular expression groups, e.g. an incoming request
 
 ```text
     Harald Ljungstroem says hello!    
@@ -122,7 +122,7 @@ paired with the response
     Hello ${1} ${2} says rsimulator!    
 ```
 
-will be returned
+will return
 
 ```text
     Hello Harald Ljungstroem says rsimulator!    
@@ -136,6 +136,9 @@ Some tips for generating test data:
 3. IF XML, generate from within Eclipse or similar
 4. If text, e.g. XT, tooling needed
 5. For all request, a log file
+6. Record through rsimulator utils (will be added in future version)
+
+Of course, above is only tips. Use whatever means that suits the needs the best.
 
 ##Hot deploy
-All changes of test data and configuration are hot deployed. That is, no restart of the server is needed.
+All changes of test data and configuration are hot deployed. That is, no restart of anything is needed.
