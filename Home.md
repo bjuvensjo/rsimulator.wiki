@@ -6,4 +6,3 @@
 * [[Documentation]]
 * [[License]]
 * [[FAQ]]
-* [[Donate]]
