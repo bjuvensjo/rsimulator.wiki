@@ -3,10 +3,10 @@ The rsimulator-core encapsulates all core simulation logic.
 
 It is typically used only from other modules of the rsimulator such as [[rsimulator-aop]] and [[rsimulator-http]] that enables simulation through AOP and HTTP respectively.
 
-It should be used if the rsimulator should be extended to analogously support other "protocols", e.g. Socket connections, MQ etc.
+It should be used if the rsimulator should be extended to support other "protocols", e.g. Socket connections, MQ etc.
 
 ##Simulator
-The Simulator interface is the public interface of the rsimulator-code. Its one public method is declared:
+The Simulator interface is the public interface of the rsimulator-core. Its one public method is declared:
 
 ```java
     SimulatorResponse service(String rootPath, String rootRelativePath, String request, String contentType) 
@@ -48,7 +48,7 @@ The test data is stored in ordinary files and folders.
 
 The root folder is the "rootPath". The purpose of the rootPath is to make it possible to work with independent sets of test data, e.g. one set to be used in development and another one in a demo application.
 
-The folder structure below the rootPath have a correspondance to URLs (or equivalent, see [[rsimulator-aop]] and [[rsimulator-http]]) of incoming requests. If for instance the rsimulator-http recieves a request to http://localhost:8080/Payment/Domestic it will call the Simulator with the rootRelativePath Payment/Domestic. If then the configured rootPath is DEV, the Simulator will search recursively for test data matching the incoming request in the folder DEV/Payment/Domestic and its subfolders. The purpose of the recursive search is to make it possible to structure the test data. See also <a href="#Service Versions">Service Versions</a>.
+The folder structure below the rootPath have a correspondance to URLs (or equivalent, see [[rsimulator-aop]] and [[rsimulator-http]]) of incoming requests. If for instance the rsimulator-http recieves a request to http://localhost:8080/Payment/Domestic it will call the Simulator with the rootRelativePath Payment/Domestic. If then the configured rootPath is DEV, the Simulator will search recursively for test data matching the incoming request in the folder DEV/Payment/Domestic and its subfolders. The purpose of the recursive search is to make it possible to structure the test data. See also <a href="#Versions">Versions</a>.
 
 The recommendation for URLs incoming requests are - except for host and port - to use exactly the same as in all environments, including production, i.e. avoid specific configuration. For further information of how this is enabled, see [[rsimulator-http]].
 
@@ -58,6 +58,7 @@ The test data files are request-response pairs and optionally also a property fi
 * Response - Exactly the same as the corresponding request file with "Request" replaced with "Response", e.g. !GetDomesticPayment-200806-1-Response.xml, !GetCustomer-200806-01-Response.txt
 * Property - Exactly the same as the corresponding request file with "Request" replaced with "" and the file extension properties, e.g. !GetDomesticPayment-200806-1-.properties, !GetCustomer-200806-01-.properties
 
+<a name="Versions">
 ### Versions
 The rsimulator-core can be used to support different versions of services, e.g. web services
 
@@ -77,7 +78,7 @@ To give some concrete examples:
 All test data files should be UTF-8 encoded.
 
 ###Request Matching
-The rsimulator-core recursively searches for a test data request matching the incoming request in the rootPath+rootRealtivePath folder and its subfolders. The response paired with the **first** matching request will be returned.
+The rsimulator-core recursively searches for a test data request matching the incoming request in the rootPath+rootRealtivePath folder and its subfolders. The response paired with the *first* matching request will be returned.
 
 The rsimulator-core supports regular expressions in the test data request. e.g. an incoming request
 
