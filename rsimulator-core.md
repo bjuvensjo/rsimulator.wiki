@@ -173,4 +173,6 @@ If a script sets a SimulatorResponse in the vars map, this SimulatorResponse is 
 
 <a name="Hot deploy">
 ##Hot deploy
-All changes of test data and configuration are hot deployed, unless caching is configured (see  <a href="#Cache">Cache</a>). That is, no restart of anything is needed.
+All changes of test data and configuration are hot deployed, That is, no restart of anything is needed.
+
+Nevertheless, one needs to be aware that this behaviour can be disabled through configuration of <a href="#Cache">Cache</a>. 
