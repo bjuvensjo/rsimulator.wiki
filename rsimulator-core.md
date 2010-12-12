@@ -5,6 +5,13 @@ It is typically used only from other modules of the rsimulator such as [[rsimula
 
 It should be used if the rsimulator should be extended to support other "protocols", e.g. Socket connections, MQ etc.
 
+* <a href="#Simulator">Simulator</a>
+* <a href="#Test data">Test data</a>
+* <a href="#Configuration">Configuration</a>
+* <a href="#Script">Script</a>
+* <a href="#Hot deploy">Hot deploy</a>
+
+<a name="Simulator">
 ##Simulator
 The Simulator interface is the public interface of the rsimulator-core. Its one public method is declared:
 
@@ -15,35 +22,14 @@ The Simulator interface is the public interface of the rsimulator-core. Its one 
 
 where
 
-1. rootPath designates the path where to recursively search for test data that match the specified request, see <a href="#Test Data">Test Data</a>
+1. rootPath designates the path where to recursively search for test data that match the specified request, see <a href="#Test data">Test data</a>
 2. rootRelativePath is a path relative to the root which if specified limits the search to rootPath + rootRelativePath
 3. request is an incoming request for which a matching response will be searched
 4. contentType is the content type of the request. Currently supported content types are txt and xml
 4. and the SimulatorResponse contains the response String and associated Properties, see see <a href="#Properties">Properties</a>
 
-## Regular expressions
-TBD
-
-##Configuration
-TBD
-###rsimulator.properties vs rsimulator-default.properties
-TBD
-<a name="Cache">
-###Cache
-TBD
-<a name="Properties">
-### Properties
-TBD
-####Delay
-TBD
-####Response code
-TBD
-
-##Script
-TBD
-
-<a name="Test Data">
-##Test Data
+<a name="Test data">
+##Test data
 ###Structure and Naming
 The test data is stored in ordinary files and folders.
 
@@ -142,5 +128,26 @@ Some tips for generating test data:
 
 Of course, above is only tips. Use whatever means that suits the needs the best.
 
+<a name="Configuration">
+##Configuration
+TBD
+###rsimulator.properties vs rsimulator-default.properties
+TBD
+<a name="Cache">
+###Cache
+TBD
+<a name="Properties">
+### Properties
+TBD
+####Delay
+TBD
+####Response code
+TBD
+
+<a name="Script">
+##Script
+TBD
+
+<a name="Hot deploy">
 ##Hot deploy
 All changes of test data and configuration are hot deployed, unless caching is configured (see  <a href="#Cache">Cache</a>). That is, no restart of anything is needed.
