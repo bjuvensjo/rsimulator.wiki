@@ -151,14 +151,25 @@ The rsimulator-core supports extension points through scripts invoced from the S
 The SimulatorScriptInterceptor is an interceptor that supports Groovy scripts intercepting invocations of
 the <a href="#Simulator">Simulator</a> service method.
 
-The following scrips are supported:
+The following scripts are supported:
 
-* GlobalRequest.groovy; Must be put in the rootPath folder and is applied before the invocation
-* &lt;TestName&gt;.groovy; Must be put in the same folder as test request and response and is applied first after the invocation
+* GlobalRequest.groovy; Must be put in the rootPath folder and is applied before the service method invocation
+* &lt;TestName&gt;.groovy; Must be put in the same folder as test request and response and is applied directly after the service method invocation
     * The name of the groovy file must be the same as for the test request, e.g. Test1Request.txt - Test1.groovy
-* GlobalResponse.groovy; Must be put in the rootPath folder and is applied last after the invocation
+* GlobalResponse.groovy; Must be put in the rootPath folder and is applied secondly after the service method invocation
 
-All script have a Map<String, Object> available through the variable vars. The keys contentType, simulatorResponse, request, rootPath, rootRelativePath can be used to access invocation arguments and return value. In addition, the map can be used to communicate arbitrary objects between the Groovy scripts. If a script sets a SimulatorResponse in the vars map, this SimulatorResponse is directly returned.
+All script have a Map<String, Object> available through the variable vars. The keys
+
+* contentType
+* simulatorResponse
+* request
+* rootPath
+* rootRelativePath
+
+can be used to access invocation arguments and return value.
+In addition, the map can be used to communicate arbitrary objects between the Groovy scripts.
+
+If a script sets a SimulatorResponse in the vars map, this SimulatorResponse is directly returned.
 
 <a name="Hot deploy">
 ##Hot deploy
