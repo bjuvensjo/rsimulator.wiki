@@ -67,7 +67,7 @@ that typically suits well if the rsimulator-http is used from a Maven java proje
 
 The default root path can be overridden by configuring a rootPath system property, e.g. -DrootPath=src/test/resources.
 
-In addition, to enable to keep test data together with unit tests, the rootPath can be dynamically configured through a http GET request with a rootPath parameter, e.g. http://<rsimulator-http-host>:<rsimulator-http-port>/?rootPath="src/test/resources". The rsimulator-http provides the HttpSimulatorConfig convenience class for making this configuration an ease.
+In addition, to enable to keep test data together with unit tests, the rootPath can be dynamically configured through a http GET request with a rootPath parameter, e.g. http://<rsimulator-http-host>:<rsimulator-http-port>/?rootPath="src/test/resources". The rsimulator-http provides the HttpSimulatorConfig convenience class for making this configuration an ease. The drawback of this way of configuration is that it is not thread safe, i.e. if two unit tests in parallel first both perform a configuration against the same rsimulator-http instance and then execute the actual tests, they will both be running against the lastly performed configuration. However, if tests including configuration, are executed sequentually there will be no problem. The benefit of the configuration is that it can be transparent to the tested unit.
 
 <a name="Root relative path">
 ###Root relative path
@@ -75,9 +75,9 @@ By default, the use of a root relative path is disabled.
 
 The default disablement can be overridden by configuring a useRootRelativePath system property, e.g. -DuseRootRelativePath=true
 
-To configure true, means...
+To configure true, implies that the HttpSimulator will invoke the [[rsimulator-core]] with the context relative path of the http request url as rootRelativePath. For instance, if the HttpSimulator recieves a http request with the URL http://<rsimulator-http-host>:<rsimulator-http-port>/Payment/DomesticPayment/201012 the [[rsimulator-core]] will be invoked with /Payment/DomesticPayment/201012 as value of the rootRelativePath parameter. The enablement of rootRelativePath is recommended in all usages except for unit testing, where it is better to dynamically configure the rootPath to the specific test data folder of the test case.
 
-In addition, to enable to keep test data together with unit tests, the useRootRelativePath can be dynamically configured through a http GET request with a useRootRelativePath parameter, e.g. http://<rsimulator-http-host>:<rsimulator-http-port>/?rootPath="src/test/resources&useRootRelativePath=true". The rsimulator-http provides the HttpSimulatorConfig convenience class for making this configuration an ease.
+In addition, the useRootRelativePath can be dynamically configured through a http GET request with a useRootRelativePath parameter, e.g. http://<rsimulator-http-host>:<rsimulator-http-port>/?rootPath="src/test/resources&useRootRelativePath=true". The rsimulator-http provides the HttpSimulatorConfig convenience class for making this configuration an ease. What is said regarding thread safeness in the rootPath section, holds here as well.
 
 <a name="Content type">
 ##Content type
