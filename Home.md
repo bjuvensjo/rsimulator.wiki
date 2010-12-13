@@ -5,4 +5,3 @@
 * [[Why rsimulator]]
 * [[Documentation]]
 * [[License]]
-* [[FAQ]]

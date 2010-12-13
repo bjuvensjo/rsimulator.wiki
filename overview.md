@@ -17,5 +17,5 @@ that makes the rsimulator-core features available through http and aop mechanism
 
 There following modules are intended to exemplify the use of the [[rsimulator-aop]] and [[rsimulator-http]]
 
-* rsimulator-example-unittest
-* rsimulator-example-webapp
+* [[rsimulator-example-unittest]]
+* [[rsimulator-example-webapp]]
