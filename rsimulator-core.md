@@ -13,8 +13,6 @@ It should be used if the rsimulator should be extended to support other "protoco
     * <a href="#Properties">Properties</a>
 * <a href="#Scripting">Scripting</a>
 * <a href="#Configuration">Configuration</a>
-    * <a href="#rsimulator.properties vs rsimulator-default.properties">rsimulator.properties vs rsimulator-default.properties</a>
-    * <a href="#Cache">Cache</a>
 * <a href="#Hot deploy">Hot deploy</a>
 
 <a name="Simulator">
