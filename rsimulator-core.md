@@ -11,6 +11,8 @@ It should be used if the rsimulator should be extended to support other "protoco
     * <a href="#Request Matching">Request Matching</a>
     * <a href="#Response Replacement">Response Replacement</a>
     * <a href="#Properties">Properties</a>
+    * <a href="#Encoding">Encoding</a>
+    * <a href="#Test data generation">Test data generation</a>
 * <a href="#Scripting">Scripting</a>
 * <a href="#Configuration">Configuration</a>
 * <a href="#Hot deploy">Hot deploy</a>
@@ -133,7 +135,7 @@ The rsimulator-http additionally supports the property
 
 <a name="Encoding">
 ###Encoding
-All test data files should be UTF-8 encoded.
+All test data files must be UTF-8 encoded.
 
 <a name="Test data generation">
 ###Test data generation
