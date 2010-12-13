@@ -46,7 +46,7 @@ See [[rsimulator-core]] for support of other properties.
 <a name="Default application">
 ###Default application
 The recommendation is to deploy the rsimulator-http as the default web application on some lightweight web server, e.g. Jetty, i.e. it should be deployed with the "/" application context path.
-The main advantage of deploying it as the default web application is that the application that are tested at most needs to configure host and port to use the rsimulator-http. Except for this configuration, the simulation can be completely transparent to the tested application. And typically, applications that calls services need to support configuration of different hosts and ports for different environments.
+The main advantage of deploying it as the default web application is that the application that are tested at most needs to configure host and port to use the rsimulator-http. Except for this configuration, the simulation can be completely transparent to the tested application. And typically, applications that call services need to support configuration of different hosts and ports for different environments.
 
 To give an example. If the tested application calls two services
 
@@ -75,6 +75,8 @@ By default, the use of a root relative path is disabled.
 
 The default disablement can be overridden by configuring a useRootRelativePath system property, e.g. -DuseRootRelativePath=true
 
+To configure true, means...
+
 In addition, to enable to keep test data together with unit tests, the useRootRelativePath can be dynamically configured through a http GET request with a useRootRelativePath parameter, e.g. http://<rsimulator-http-host>:<rsimulator-http-port>/?rootPath="src/test/resources&useRootRelativePath=true". The rsimulator-http provides the HttpSimulatorConfig convenience class for making this configuration an ease.
 
 <a name="Content type">
@@ -85,7 +87,6 @@ Thus, an incoming http request that specifies an content type will recieve a htt
 The rsimulator-http performs the following mapping of http content types to [[rsimulator-core]] content types according to the following code snippet from the HttpModule class:
 
 ```java
-    // ***** Content types *****
     Map<String, String> contentTypes = new HashMap<String, String>();
     contentTypes.put("application/xml", "xml");
     contentTypes.put("application/soap+xml", "xml");
@@ -94,11 +95,11 @@ The rsimulator-http performs the following mapping of http content types to [[rs
 ```
 
 Note that the default mapping is txt, i.e. if the http header content type value is none of the explicitly specified it will map to txt.
-Mappings could be added by modyfying the HttpModule class. 
+Mappings could be added by modifying the HttpModule class. 
 
 <a name="Encoding">
 ##Encoding
 The rsimulator-http supports encoding specified as http header charset value, e.g. Content-Type: text/xml; charset=utf-8.
 Thus, an incoming http request that specifies an encoding will recieve a http response with the same encoding. 
 
-However, test data files must all be UTF-8 encoded, see [[rsimulator-core]].
+Nevertheless, test data files must all be UTF-8 encoded, see [[rsimulator-core]].
