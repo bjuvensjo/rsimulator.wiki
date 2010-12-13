@@ -195,4 +195,4 @@ A possible use case for this configuration could be performance tests.
 <a name="Hot deploy">
 ##Hot deploy
 All changes of test data and configuration are hot deployed, i.e. no restart of anything is needed.
-Nevertheless, one needs to be aware that this behaviour can be disabled through configuration of <a href="#Cache">Cache</a>.
+Nevertheless, one needs to be aware that this behaviour can be disabled through <a href="#Configurationache">Configuration</a>.
