@@ -1,5 +1,5 @@
 #rsimulator-http
-The main purpose of rsimulator-http is to make the <a href="rsimulator-core#Simulator>Simulator</a> functionality available over http(s).
+The main purpose of rsimulator-http is to make the [[rsimulator-core]] functionality available over http(s).
 Thus, it encapsulates all http specific simulation logic.
 
 It is typically used to simulate multiple service providers, possibly providing heterogeneous services over http such as SOAP, XML and fixed length text.
@@ -22,12 +22,12 @@ The HttpSimulator servlet is to be seen as the public interface of the rsimulato
 
 It supports simulation through the http POST (and GET) methods.
 
-* For a POST request, the complete request body is sent to the <a href="rsimulator-core#Simulator>Simulator</a> as request parameter
-* For a GET request, the parameter "request" is sent to the <a href="rsimulator-core#Simulator>Simulator</a> as request parameter
+* For a POST request, the complete request body is sent to the [[rsimulator-core]] as request parameter
+* For a GET request, the parameter "request" is sent to the [[rsimulator-core]] as request parameter
 
-The HttpSimulator writes the response field value of the SimulatorResponse returned from the <a href="rsimulator-core#Simulator>Simulator</a> as http response.
+The HttpSimulator writes the response field value of the SimulatorResponse returned from the [[rsimulator-core]] as http response.
 
-Regarding the <a href="rsimulator-core#Simulator>Simulator</a> rootPath and rootRelativePath parameters, see <a href="#Configuration">Configuration</a>
+Regarding the [[rsimulator-core]] rootPath and rootRelativePath parameters, see <a href="#Configuration">Configuration</a>
 
 <a name="Properties">
 ## Properties
