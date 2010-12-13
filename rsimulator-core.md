@@ -8,7 +8,7 @@ It should be used if the rsimulator should be extended to support other "protoco
 * <a href="#Simulator">Simulator</a>
 * <a href="#Test data">Test data</a>
     * <a href="#Structure and Naming">Structure and Naming</a>
-    * <a href="# Properties"> Properties</a>
+    * <a href="#Properties"> Properties</a>
 * <a href="#Hot deploy">Hot deploy</a>
 * <a href="#Configuration">Configuration</a>
     * <a href="#rsimulator.properties vs rsimulator-default.properties">rsimulator.properties vs rsimulator-default.properties</a>
@@ -17,7 +17,8 @@ It should be used if the rsimulator should be extended to support other "protoco
 
 <a name="Simulator">
 ##Simulator
-The Simulator interface is the public interface of the rsimulator-core. Its one public method is declared:
+The Simulator interface is the public interface of the rsimulator-core.
+Its one public method is declared:
 
 ```java
     SimulatorResponse service(String rootPath, String rootRelativePath, String request, String contentType) 
@@ -26,11 +27,11 @@ The Simulator interface is the public interface of the rsimulator-core. Its one 
 
 where
 
-1. rootPath designates the path where to recursively search for test data that match the specified request, see <a href="#Test data">Test data</a>
-2. rootRelativePath is a path relative to the root which if specified limits the search to rootPath + rootRelativePath
-3. request is an incoming request for which a matching response will be searched
+1. rootPath designates the path where to recursively search for test data that match the specified request
+2. rootRelativePath is a path relative to the root which if specified limits the search to rootPath/rootRelativePath
+3. request is an incoming request for which a matching will be searched
 4. contentType is the content type of the request. Currently supported content types are txt and xml
-4. and the SimulatorResponse contains the response String and associated Properties, see see <a href="#Properties">Properties</a>
+4. and the SimulatorResponse contains the response string and associated properties
 
 <a name="Test data">
 ##Test data
@@ -38,19 +39,19 @@ where
 ###Structure and Naming
 The test data is stored in ordinary files and folders.
 
-The root folder is the "rootPath".
-The purpose of the rootPath is to make it possible to work with independent sets of test data, e.g. one set to be used in development and another one in a demo application.
+The root folder is the rootPath.
+The purpose of the rootPath is to make it possible to work with independent sets of test data, e.g. one set to be used in development and another one in a demo application and possibly different sets for different test users.
 
-The folder structure below the rootPath have a correspondence to the relevant rootRelativePath. If for instance the Simulator is called with
+The folder structure below the rootPath have a correspondance to the rootRelativePath. If for instance the Simulator is called with
 
 ```java
     service("DEV", "Payment/Domestic", "SomeRequestString", "txt"); 
 ```
 
-the Simulator will search recursively for test data matching the incoming request in the folder DEV/Payment/Domestic and its subfolders.
+the Simulator will search recursively for a match in the folder DEV/Payment/Domestic and its subfolders.
 
 The purpose of the recursive search is to make it possible to structure the test data, e.g. according test case, test user or service version.
-The purpose of the rootRelativePath is to limit the search area and thus avoid possible mutiple matches (and improve performance)
+The purpose of the rootRelativePath is to limit the search area and thus avoid possible mutiple matches (and improve performance).
 See [[rsimulator-aop]] and [[rsimulator-http]]) for further information of how rootPath and rootRelativePath can be used.
 
 The test data files are request-response pairs and optionally also a properties file per pair. Such files must be in the same folder and follow the name conventions:
@@ -61,9 +62,9 @@ The test data files are request-response pairs and optionally also a properties 
 
 <a name="Request Matching">
 ###Request Matching
-The rsimulator-core recursively searches for a test data request matching the incoming request in the rootPath+rootRealtivePath folder and its subfolders. The response paired with the *first* matching request will be returned.
+The rsimulator-core recursively searches for a test data request matching the incoming request in the rootPath/rootRealtivePath folder and its subfolders. The response paired with the *first* matching request will be returned.
 
-The rsimulator-core supports regular expressions in the test data request. e.g. an incoming request
+The rsimulator-core supports [[regular expressions|http://download.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html]] in the test data request. e.g. an incoming request
 
 ```xml    
     <Request>
@@ -85,11 +86,15 @@ The rsimulator-core supports regular expressions in the test data request. e.g. 
 
 Except for regular expressions and non-relevant spaces in XML documents, the match must be exact.
 
-*Use regular expression wildcard with some caution...*
+Regular expressions is the central matching mechanism of the rsimulator-core and the power of regular expressions can handle, if not all, the vast majority of matching needs.
+One advantage of using the regular expression mechanism is that test data could be added simply by adding only the test data request and response files.
+However, <a href="#Scripting">Scripting</a> can be used to complement the regular expression mechanism, especially for adding behaviour that is not matching.
+
+*Tip: Use regular expression wildcards with some caution...*
 
 <a name="Response Replacement">
 ###Response Replacement
-The rsimulator-core supports regular expression groups, e.g. an incoming request
+The rsimulator-core supports regular expression capturing groups, e.g. an incoming request
 
 ```text
     Harald Ljungstroem says hello!    
@@ -118,11 +123,11 @@ will return
 Properties can be used to add characteristics to a test that is not test data related, such as a delay of response to simulate something like a processing time.
 Typically, the use of them are a convenient way to achieve what could otherwise have been done with <a href="#Scripting">Scripting</a>.
 
-The properties supported by rsimulator-core are 
+The one property supported by rsimulator-core is 
 
 * delay - a time in ms that the rsimulator-core should delay the response
 
-The rsimulator-http additionally supports the properties
+The rsimulator-http additionally supports the property
 
 * responseCode - a http response code, e.g. 500 to simulate a internal server error
 
