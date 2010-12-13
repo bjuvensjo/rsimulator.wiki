@@ -1,0 +1,104 @@
+#rsimulator-http
+The main purpose of rsimulator-http is to make the <a href="rsimulator-core#Simulator>Simulator</a> functionality available over http(s).
+Thus, it encapsulates all http specific simulation logic.
+
+It is typically used to simulate multiple service providers, possibly providing heterogeneous services over http such as SOAP, XML and fixed length text.
+(Support for restful services will be added in future version.)
+
+Typical use cases are unit, system and performance tests as well as providing a demo application with simulated Enterprise Information Systems (EIS).
+
+* <a href="#HttpSimulator">Simulator</a>
+* <a href="#Properties">Properties</a>
+* <a href="#Configuration">Configuration</a>
+    * <a href="#Default application">Default application</a>
+    * <a href="#Root path">Root path</a>
+    * <a href="#Root relative path">Root relative path</a>
+* <a href="#Content type">Content type</a>
+* <a href="#Encoding">Encoding</a>
+
+<a name="HttpSimulator">
+##HttpSimulator
+The HttpSimulator servlet is to be seen as the public interface of the rsimulator-http.
+
+It supports simulation through the http POST (and GET) methods.
+
+* For a POST request, the complete request body is sent to the <a href="rsimulator-core#Simulator>Simulator</a> as request parameter
+* For a GET request, the parameter "request" is sent to the <a href="rsimulator-core#Simulator>Simulator</a> as request parameter
+
+The HttpSimulator writes the response field value of the SimulatorResponse returned from the <a href="rsimulator-core#Simulator>Simulator</a> as http response.
+
+Regarding the <a href="rsimulator-core#Simulator>Simulator</a> rootPath and rootRelativePath parameters, see <a href="#Configuration">Configuration</a>
+
+<a name="Properties">
+## Properties
+Properties can be used to add characteristics to a test that is not test data related.
+Typically, the use of them are a convenient way to achieve what could otherwise have been done with <a href="rsimulator-core#Scripting">Scripting</a>.
+
+The properties supported by rsimulator-http are
+
+* responseCode - a http response code, e.g. 500 to simulate a internal server error
+
+See [[rsimulator-core]] for support of other properties.
+
+<a name="Configuration">
+##Configuration
+
+<a name="Default application">
+###Default application
+The recommendation is to deploy the rsimulator-http as the default web application on some lightweight web server, e.g. Jetty, i.e. it should be deployed with the "/" application context path.
+The main advantage of deploying it as the default web application is that the application that are tested at most needs to configure host and port to use the rsimulator-http. Except for this configuration, the simulation can be completely transparent to the tested application. And typically, applications that calls services need to support configuration of different hosts and ports for different environments.
+
+To give an example. If the tested application calls two services
+
+1. http://<rsimulator-http-host>:<rsimulator-http-port>/Payment/DomesticPayment/201012
+2. http://<rsimulator-http-host>:<rsimulator-http-port>/Account/CashAccount/200801
+
+the rsimulator-http will recieve and can handle both http request.
+
+<a name="Root path">
+###Root path
+The rsimulator-core has a default root path defined as
+
+```java
+DEFAULT_ROOT_PATH = "src/main/resources"
+```
+
+that typically suits well if the rsimulator-http is used from a Maven java project that has structured its rsimulator test data in this folder.
+
+The default root path can be overridden by configuring a rootPath system property, e.g. -DrootPath=src/test/resources.
+
+In addition, to enable to keep test data together with unit tests, the rootPath can be dynamically configured through a http GET request with a rootPath parameter, e.g. http://<rsimulator-http-host>:<rsimulator-http-port>/?rootPath="src/test/resources". The rsimulator-http provides the HttpSimulatorConfig convenience class for making this configuration an ease.
+
+<a name="Root relative path">
+###Root relative path
+By default, the use of a root relative path is disabled.
+
+The default disablement can be overridden by configuring a useRootRelativePath system property, e.g. -DuseRootRelativePath=true
+
+In addition, to enable to keep test data together with unit tests, the useRootRelativePath can be dynamically configured through a http GET request with a useRootRelativePath parameter, e.g. http://<rsimulator-http-host>:<rsimulator-http-port>/?rootPath="src/test/resources&useRootRelativePath=true". The rsimulator-http provides the HttpSimulatorConfig convenience class for making this configuration an ease.
+
+<a name="Content type">
+##Content type
+The rsimulator-http supports content types specified as http header content type value, e.g. Content-Type: text/xml
+Thus, an incoming http request that specifies an content type will recieve a http response with the same content type.
+
+The rsimulator-http performs the following mapping of http content types to [[rsimulator-core]] content types according to the following code snippet from the HttpModule class:
+
+```java
+    // ***** Content types *****
+    Map<String, String> contentTypes = new HashMap<String, String>();
+    contentTypes.put("application/xml", "xml");
+    contentTypes.put("application/soap+xml", "xml");
+    contentTypes.put("text/xml", "xml");
+    contentTypes.put("default", "txt");
+```
+
+Note that the default mapping is txt, i.e. if the http header content type value is none of the explicitly specified it will map to txt.
+Mappings could be added by modyfying the HttpModule class. 
+
+<a name="Encoding">
+##Encoding
+The rsimulator-http supports encoding specified as http header charset value, e.g. Content-Type: text/xml; charset=utf-8.
+Thus, an incoming http request that specifies an encoding will recieve a http response with the same encoding. 
+
+However, test data files must all be UTF-8 encoded, see [[rsimulator-core]].

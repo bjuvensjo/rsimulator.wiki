@@ -1,4 +1,3 @@
-* [[Draft documentation]]
 * [[Overview]]
 * [[rsimulator-aop]]
 * [[rsimulator-core]]

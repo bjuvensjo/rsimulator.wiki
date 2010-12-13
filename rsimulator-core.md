@@ -122,16 +122,14 @@ will return
 
 <a name="Properties">
 ### Properties
-Properties can be used to add characteristics to a test that is not test data related, such as a delay of response to simulate something like a processing time.
+Properties can be used to add characteristics to a test that is not test data related.
 Typically, the use of them are a convenient way to achieve what could otherwise have been done with <a href="#Scripting">Scripting</a>.
 
-The one property supported by rsimulator-core is 
+The properties supported by rsimulator-core are
 
 * delay - a time in ms that the rsimulator-core should delay the response
 
-The rsimulator-http additionally supports the property
-
-* responseCode - a http response code, e.g. 500 to simulate a internal server error
+See [[rsimulator-http]] and [[rsimulator-aop]] for support of other properties.
 
 <a name="Encoding">
 ###Encoding
