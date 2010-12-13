@@ -13,7 +13,7 @@ Examples include usage of
 For all examples, it can be seen how the
 
     * rootPath 
-    *  and rootRelativePath
+    * and rootRelativePath
 
 are configured.
 
