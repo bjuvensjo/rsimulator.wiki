@@ -6,10 +6,15 @@ It is typically used only from other modules of the rsimulator such as [[rsimula
 It should be used if the rsimulator should be extended to support other "protocols", e.g. Socket connections, MQ etc.
 
 * <a href="#Simulator">Simulator</a>
+* <a href="#Simulator">Simulator</a>
 * <a href="#Test data">Test data</a>
-* <a href="#Configuration">Configuration</a>
-* <a href="#Scripting">Scripting</a>
+    * <a href="#Structure and Naming">Structure and Naming</a>
+    * <a href="# Properties"> Properties</a>
 * <a href="#Hot deploy">Hot deploy</a>
+* <a href="#Configuration">Configuration</a>
+    * <a href="#rsimulator.properties vs rsimulator-default.properties">rsimulator.properties vs rsimulator-default.properties</a>
+    * <a href="#Cache">Cache</a>
+* <a href="#Scripting">Scripting</a>
 
 <a name="Simulator">
 ##Simulator
@@ -30,6 +35,7 @@ where
 
 <a name="Test data">
 ##Test data
+<a name="Structure and Naming">
 ###Structure and Naming
 The test data is stored in ordinary files and folders.
 
@@ -54,6 +60,7 @@ The test data files are request-response pairs and optionally also a properties 
 * Response - Exactly the same as the corresponding request file with "Request" replaced with "Response", e.g. GetDomesticPayment-200806-1-Response.xml, GetCustomer-200806-01-Response.txt
 * Properties - Exactly the same as the corresponding request file with "Request" replaced with "" and the file extension properties, e.g. GetDomesticPayment-200806-1-.properties, GetCustomer-200806-01-.properties
 
+<a name="Request Matching">
 ###Request Matching
 The rsimulator-core recursively searches for a test data request matching the incoming request in the rootPath+rootRealtivePath folder and its subfolders. The response paired with the *first* matching request will be returned.
 
@@ -81,6 +88,7 @@ Except for regular expressions and non-relevant spaces in XML documents, the mat
 
 *Use regular expression wildcard with some caution...*
 
+<a name="Response Replacement">
 ###Response Replacement
 The rsimulator-core supports regular expression groups, e.g. an incoming request
 
@@ -119,9 +127,11 @@ The rsimulator-http additionally supports the properties
 
 * responseCode - a http response code, e.g. 500 to simulate a internal server error
 
+<a name="Encoding">
 ###Encoding
 All test data files should be UTF-8 encoded.
 
+<a name="Test data generation">
 ###Test data generation
 Some tips for generating test data:
 
@@ -141,18 +151,15 @@ Nevertheless, one needs to be aware that this behaviour can be disabled through 
 <a name="Configuration">
 ##Configuration
 TBD
+
+<a name="rsimulator.properties vs rsimulator-default.properties">
 ###rsimulator.properties vs rsimulator-default.properties
 TBD
+
+<a name="Cache">
 <a name="Cache">
 ###Cache
 TBD
-<a name="Properties">
-### Properties
-TBD
-####Delay
-TBD
-####Response code
-TBD (Move to rsimulator-http)
 
 <a name="Scripting">
 ##Scripting
