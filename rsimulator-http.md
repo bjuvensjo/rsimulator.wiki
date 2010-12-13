@@ -3,11 +3,11 @@ The main purpose of rsimulator-http is to make the [[rsimulator-core]] functiona
 Thus, it encapsulates all http specific simulation logic.
 
 It is typically used to simulate multiple service providers, possibly providing heterogeneous services over http such as SOAP, XML and fixed length text.
-(Support for restful services will be added in future version.)
+(Support for restful services will probably be added in future version.)
 
 Typical use cases are unit, system and performance tests as well as providing a demo application with simulated Enterprise Information Systems (EIS).
 
-* <a href="#HttpSimulator">Simulator</a>
+* <a href="#HttpSimulator">HttpSimulator</a>
 * <a href="#Properties">Properties</a>
 * <a href="#Configuration">Configuration</a>
     * <a href="#Default application">Default application</a>
@@ -15,6 +15,7 @@ Typical use cases are unit, system and performance tests as well as providing a 
     * <a href="#Root relative path">Root relative path</a>
 * <a href="#Content type">Content type</a>
 * <a href="#Encoding">Encoding</a>
+* <a href="#Example of Maven Jetty configuration">Example of Maven Jetty configuration</a>
 
 <a name="HttpSimulator">
 ##HttpSimulator
@@ -23,7 +24,7 @@ The HttpSimulator servlet is to be seen as the public interface of the rsimulato
 It supports simulation through the http POST (and GET) methods.
 
 * For a POST request, the complete request body is sent to the [[rsimulator-core]] as request parameter
-* For a GET request, the parameter "request" is sent to the [[rsimulator-core]] as request parameter
+* For a GET request, the value of the  parameter "request" is sent to the [[rsimulator-core]] as request parameter
 
 The HttpSimulator writes the response field value of the SimulatorResponse returned from the [[rsimulator-core]] as http response.
 
@@ -38,22 +39,23 @@ The properties supported by rsimulator-http are
 
 * responseCode - a http response code, e.g. 500 to simulate a internal server error
 
-See [[rsimulator-core]] for support of other properties.
+See <a href="rsimulator-core#Properties">rsimulator-core Properties</a> for support of other properties.
 
 <a name="Configuration">
 ##Configuration
 
 <a name="Default application">
 ###Default application
-The recommendation is to deploy the rsimulator-http as the default web application on some lightweight web server, e.g. Jetty, i.e. it should be deployed with the "/" application context path.
-The main advantage of deploying it as the default web application is that the application that are tested at most needs to configure host and port to use the rsimulator-http. Except for this configuration, the simulation can be completely transparent to the tested application. And typically, applications that call services need to support configuration of different hosts and ports for different environments.
+The recommendation is to deploy the rsimulator-http as the default web application on some lightweight web server, e.g. Jetty, i.e. it should be deployed with "/" as application context.
+
+The main advantage of deploying it as the default web application is that the application that are tested at most needs to configure host and port to use the rsimulator-http. Except for this configuration, the simulation can be completely transparent to the tested application. And typically, applications that call services anyhow need to support configuration of different hosts and ports for different environments.
 
 To give an example. If the tested application calls two services
 
 1. http://<rsimulator-http-host>:<rsimulator-http-port>/Payment/DomesticPayment/201012
 2. http://<rsimulator-http-host>:<rsimulator-http-port>/Account/CashAccount/200801
 
-the rsimulator-http will recieve and can handle both http request.
+the rsimulator-http will recieve both request even though their contexts are different.
 
 <a name="Root path">
 ###Root path
@@ -63,7 +65,7 @@ The rsimulator-core has a default root path defined as
 DEFAULT_ROOT_PATH = "src/main/resources"
 ```
 
-that typically suits well if the rsimulator-http is used from a Maven java project that has structured its rsimulator test data in this folder.
+that typically suits well if the rsimulator-http is used from a Maven project that has structured its rsimulator test data in this folder.
 
 The default root path can be overridden by configuring a rootPath system property, e.g. -DrootPath=src/test/resources.
 
@@ -103,3 +105,53 @@ The rsimulator-http supports encoding specified as http header charset value, e.
 Thus, an incoming http request that specifies an encoding will recieve a http response with the same encoding. 
 
 Nevertheless, test data files must all be UTF-8 encoded, see [[rsimulator-core]].
+
+<a name="Example of Maven Jetty configuration">
+##Example of Maven Jetty configuration
+Below is an example of how to configure the rsimulator-http with Maven and Jetty.
+
+```xml
+    <plugin>
+        <groupId>org.mortbay.jetty</groupId>
+        <artifactId>jetty-maven-plugin</artifactId>
+        <configuration>
+            <scanIntervalSeconds>0</scanIntervalSeconds>
+            <webAppConfig>
+                <descriptor>${basedir}/src/test/resources/web.xml</descriptor>              
+                <contextPath>/</contextPath>
+            </webAppConfig>
+            <webAppSourceDirectory>${basedir}/src/test/resources</webAppSourceDirectory>
+            <systemProperties>
+                <systemProperty>
+                    <name>rootPath</name>
+                    <value>${basedir}/src/test/resources</value>
+                </systemProperty>
+                <systemProperty>
+                    <name>useRootRelativePath</name>
+                    <value>true</value>
+                </systemProperty>
+            </systemProperties>
+            <stopKey>foo</stopKey>
+            <stopPort>9999</stopPort>
+        </configuration>
+        <executions>
+            <execution>
+                <id>start-jetty</id>
+                <phase>test-compile</phase>
+                <goals>
+                    <goal>run</goal>
+                </goals>
+                <configuration>
+                    <daemon>true</daemon>
+                </configuration>
+            </execution>
+            <execution>
+                <id>stop-jetty</id>
+                <phase>test</phase>
+                <goals>
+                    <goal>stop</goal>
+                </goals>
+            </execution>
+        </executions>
+    </plugin>
+```
