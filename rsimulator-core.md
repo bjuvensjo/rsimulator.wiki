@@ -123,7 +123,7 @@ will return
 <a name="Properties">
 ### Properties
 Properties can be used to add characteristics to a test that is not test data related.
-Typically, the use of them as a convenient way to achieve what could otherwise have been done with <a href="#Scripting">Scripting</a>.
+Typically, the use of them is a convenient way to achieve what could otherwise have been done with <a href="#Scripting">Scripting</a>.
 
 The properties supported by rsimulator-core are
 

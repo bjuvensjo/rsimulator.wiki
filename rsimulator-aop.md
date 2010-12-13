@@ -57,7 +57,7 @@ The rsimulator-aop will always invoke rsimulator-core with with xml as value of 
 <a name="Properties">
 ##Properties
 Properties can be used to add characteristics to a test that is not test data related.
-Typically, the use of them as a convenient way to achieve what could otherwise have been done with <a href="rsimulator-core#Scripting">Scripting</a>.
+Typically, the use of them is a convenient way to achieve what could otherwise have been done with <a href="rsimulator-core#Scripting">Scripting</a>.
 
 The rsimulator-aop does not support any properties of its own.
 
