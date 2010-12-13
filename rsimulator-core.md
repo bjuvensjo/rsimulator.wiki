@@ -8,7 +8,9 @@ It should be used if the rsimulator should be extended to support other "protoco
 * <a href="#Simulator">Simulator</a>
 * <a href="#Test data">Test data</a>
     * <a href="#Structure and Naming">Structure and Naming</a>
-    * <a href="#Properties"> Properties</a>
+    * <a href="#Request Matching">Request Matching</a>
+    * <a href="#Response Replacement">Response Replacement</a>
+    * <a href="#Properties">Properties</a>
 * <a href="#Hot deploy">Hot deploy</a>
 * <a href="#Configuration">Configuration</a>
     * <a href="#rsimulator.properties vs rsimulator-default.properties">rsimulator.properties vs rsimulator-default.properties</a>
