@@ -41,16 +41,16 @@ Regarding the [[rsimulator-core]] rootPath and rootRelativePath parameters, see 
 The rsimulator-aop invokes the [[rsimulator-core]] with an xml representation of the method invocation parameters by utilizing [[XStream|http://xstream.codehaus.org]].
 The xml representation of the parameters is that of XStream, with the following addition
 
-* a request (method parameters) is surrounded by a "request" tag, e.g.```xml <request><string>Hello from rsimulator-aop</string></request>```
+* a request (method parameters) is surrounded by a "request" tag, e.g. ```xml <request><string>Hello from rsimulator-aop</string></request>```
 
 When the rsimulator-aop recieves a SimulatorResponse from the [[rsimulator-core]] it expects it to be a equivalent xml representation, with the following addition
 
-* response (method return value) is surrounded by a "response" tag, e.g.```xml <response><string>Hello rsimulator-aop from rsimulator-core</string></response>```
+* response (method return value) is surrounded by a "response" tag, e.g. ```xml <response><string>Hello rsimulator-aop from rsimulator-core</string></response>```
 
 The test data requests of the above examples could for instance be
 
-* request -```xml <request><string>Hello from (rsimulator-.*)</string></request>```
-* response -```xml <response><string>Hello ${1} from rsimulator-core</string></response>```
+* request - ```xml <request><string>Hello from (rsimulator-.*)</string></request>```
+* response - ```xml <response><string>Hello ${1} from rsimulator-core</string></response>```
 
 The rsimulator-aop will always invoke rsimulator-core with with xml as value of the contentType parameter.
 
