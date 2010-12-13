@@ -2,7 +2,7 @@
 The main purpose of rsimulator-http is to make the [[rsimulator-core]] functionality available over http(s).
 Thus, it encapsulates all http specific simulation logic.
 
-It is typically used to simulate multiple service providers, possibly providing heterogeneous services over http such as SOAP, XML and fixed length text.
+It is typically used to simulate an ESB and multiple service providers, possibly providing heterogeneous services over http such as SOAP, XML and fixed length text.
 (Support for restful services will probably be added in future version.)
 
 Typical use cases are unit, system and performance tests as well as providing a demo application with simulated Enterprise Information Systems (EIS).
