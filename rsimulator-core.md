@@ -11,11 +11,11 @@ It should be used if the rsimulator should be extended to support other "protoco
     * <a href="#Request Matching">Request Matching</a>
     * <a href="#Response Replacement">Response Replacement</a>
     * <a href="#Properties">Properties</a>
-* <a href="#Hot deploy">Hot deploy</a>
+* <a href="#Scripting">Scripting</a>
 * <a href="#Configuration">Configuration</a>
     * <a href="#rsimulator.properties vs rsimulator-default.properties">rsimulator.properties vs rsimulator-default.properties</a>
     * <a href="#Cache">Cache</a>
-* <a href="#Scripting">Scripting</a>
+* <a href="#Hot deploy">Hot deploy</a>
 
 <a name="Simulator">
 ##Simulator
@@ -149,24 +149,6 @@ Some tips for generating test data:
 
 Of course, above is only tips. Use whatever means that suits the needs the best.
 
-<a name="Hot deploy">
-##Hot deploy
-All changes of test data and configuration are hot deployed, i.e. no restart of anything is needed.
-Nevertheless, one needs to be aware that this behaviour can be disabled through configuration of <a href="#Cache">Cache</a>.
-
-<a name="Configuration">
-##Configuration
-TBD
-
-<a name="rsimulator.properties vs rsimulator-default.properties">
-###rsimulator.properties vs rsimulator-default.properties
-TBD
-
-<a name="Cache">
-<a name="Cache">
-###Cache
-TBD
-
 <a name="Scripting">
 ##Scripting
 The rsimulator-core supports extension points through scripts invoced from the SimulatorScriptInterceptor.
@@ -193,3 +175,26 @@ can be used to access invocation arguments and return value.
 In addition, the map can be used to communicate arbitrary objects between the Groovy scripts.
 
 If a script sets a SimulatorResponse in the vars map, this SimulatorResponse is directly returned.
+
+<a name="Configuration">
+##Configuration
+The rsimulator-core distribution includes a rsimulator-default.properties file containing the property:
+
+```text
+    simulatorCache=false
+```
+
+The rsimulator-default.properties can be overridden by placing a rsimulator.properties file in the root of the classpath.
+Of course, the only reason for doing this is to enable simulatorCache, i.e.
+
+```text
+    simulatorCache=true
+```
+
+From a usage perspective, the effect of this configuration is that the <a href="#"Hot deploy">"Hot deploy</a> is disabled and the rsimulator-core performance is boosted.
+A possible use case for this configuration could be performance tests.
+
+<a name="Hot deploy">
+##Hot deploy
+All changes of test data and configuration are hot deployed, i.e. no restart of anything is needed.
+Nevertheless, one needs to be aware that this behaviour can be disabled through configuration of <a href="#Cache">Cache</a>.
