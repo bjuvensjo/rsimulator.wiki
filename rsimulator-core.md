@@ -189,7 +189,7 @@ Of course, the only reason for doing this is to enable simulatorCache, i.e.
     simulatorCache=true
 ```
 
-From a usage perspective, the effect of this configuration is that the <a href="#"Hot deploy">"Hot deploy</a> is disabled and the rsimulator-core performance is boosted.
+From a usage perspective, the effect of this configuration is that the <a href="#Hot deploy">Hot deploy</a> is disabled and the rsimulator-core performance is boosted.
 A possible use case for this configuration could be performance tests.
 
 <a name="Hot deploy">
