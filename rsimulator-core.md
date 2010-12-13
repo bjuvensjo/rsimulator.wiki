@@ -6,7 +6,6 @@ It is typically used only from other modules of the rsimulator such as [[rsimula
 It should be used if the rsimulator should be extended to support other "protocols", e.g. Socket connections, MQ etc.
 
 * <a href="#Simulator">Simulator</a>
-* <a href="#Simulator">Simulator</a>
 * <a href="#Test data">Test data</a>
     * <a href="#Structure and Naming">Structure and Naming</a>
     * <a href="# Properties"> Properties</a>
