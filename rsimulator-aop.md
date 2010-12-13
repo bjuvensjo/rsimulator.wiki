@@ -21,9 +21,9 @@ The AopAllianceSimulator class is to be seen as one of the two public interface 
 It supports simulation through AOP alliance compliant interceptions, e.g. Guice and Spring Framework interceptors.
 When intercepting interfaces, no interface implementation is needed since the interface implementation is provided by the AoPAllianceSimulator together with simulation test data. At least this is true when using Spring Framework interceptors. When using Guice interceptors, a "dummy" interface implementation seems to be needed.
 
-Regarding the [[rsimulator-core]] request, simulatorResponse and contentType parameters, see <a href="#Test data>Test data</a>
+Regarding the [[rsimulator-core]] request, simulatorResponse and contentType parameters, see <a href="#Test data">Test data</a>.
 
-Regarding the [[rsimulator-core]] rootPath and rootRelativePath parameters, see <a href="#Configuration">Configuration</a>
+Regarding the [[rsimulator-core]] rootPath and rootRelativePath parameters, see <a href="#Configuration">Configuration</a>.
 
 <a name="AspectJSimulatorAdapter">
 ##AspectJSimulatorAdapter
@@ -32,25 +32,33 @@ The AspectJSimulatorAdapter class is to be seen as one of the two public interfa
 It supports simulation through AspectJ interceptions.
 When intercepting interfaces, no interface implementation is needed since the interface implementation is provided by the AspectJSimulatorAdapter together with simulation test data.
 
-Regarding the [[rsimulator-core]] request, simulatorResponse and contentType parameters, see <a href="#Test data>Test data</a>
+Regarding the [[rsimulator-core]] request, simulatorResponse and contentType parameters, see <a href="#Test data">Test data</a>.
 
-Regarding the [[rsimulator-core]] rootPath and rootRelativePath parameters, see <a href="#Configuration">Configuration</a>
+Regarding the [[rsimulator-core]] rootPath and rootRelativePath parameters, see <a href="#Configuration">Configuration</a>.
 
 <a name="Test data">
 ##Test data
 The rsimulator-aop invokes the [[rsimulator-core]] with an xml representation of the method invocation parameters by utilizing [[XStream|http://xstream.codehaus.org]].
 The xml representation of the parameters is that of XStream, with the following addition
 
-* a request (method parameters) is surrounded by a "request" tag, e.g. ```xml<request><string>Hello from rsimulator-aop</string></request>```
+* a request (method parameters) is surrounded by a "request" tag, e.g. ```xml
+<request><string>Hello from rsimulator-aop</string></request>
+```
 
 When the rsimulator-aop recieves a SimulatorResponse from the [[rsimulator-core]] it expects it to be a equivalent xml representation, with the following addition
 
-* response (method return value) is surrounded by a "response" tag, e.g. ```xml<response><string>Hello rsimulator-aop from rsimulator-core</string></response>```
+* response (method return value) is surrounded by a "response" tag, e.g. ```xml
+<response><string>Hello rsimulator-aop from rsimulator-core</string></response>
+```
 
 The test data requests of the above examples could for instance be
 
-* request - <request><string>Hello from (rsimulator-.*)</string></request>
-* response - <response><string>Hello ${1} from rsimulator-core</string></response>
+* request - ```xml
+<request><string>Hello from (rsimulator-.*)</string></request>
+```
+* response - ```xml
+<response><string>Hello ${1} from rsimulator-core</string></response>
+```
 
 The rsimulator-aop will always invoke rsimulator-core with with xml as value of the contentType parameter.
 
@@ -73,7 +81,7 @@ The rootPath is configured through
 * a property on the AopAllianceSimulator
 * a method parameter on the AspectJSimulatorAdapter 
 
-When utilizing rsimulator-aop for unit tests, the most convenient way is to utilize provided convenience methods that sets the rootPath to the directory that contains the compiled test class, given that the test data is structured so that is is placed in the same directory or a subdirectory.
+When utilizing rsimulator-aop for unit tests, the most convenient way is to utilize provided methods that sets the rootPath to the directory that contains the compiled test class, given that the test data is structured so that is is placed in the same directory or a subdirectory.
 
 <a name="Root relative path">
 ###Root relative path
