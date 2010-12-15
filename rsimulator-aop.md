@@ -16,10 +16,10 @@ Typical use cases are unit, system and performance tests as well as providing a 
 
 <a name="AopAllianceSimulator">
 ##AopAllianceSimulator
-The AopAllianceSimulator class is to be seen as one of the two public interface of the rsimulator-aop.
+The AopAllianceSimulator interface is to be seen as one of the two public interfaces of the rsimulator-aop.
 
 It supports simulation through AOP alliance compliant interceptions, e.g. Guice and Spring Framework interceptors.
-When intercepting interfaces, no interface implementation is needed since the interface implementation is provided by the AoPAllianceSimulator together with simulation test data. At least this is true when using Spring Framework interceptors. When using Guice interceptors, a "dummy" interface implementation seems to be needed.
+When intercepting interfaces, no interface implementation is needed since the interface implementation is provided by the AoPAllianceSimulator implementation together with simulation test data. At least this is true when using Spring Framework interceptors. When using Guice interceptors, a "dummy" interface implementation seems to be needed.
 
 Regarding the [[rsimulator-core]] request, simulatorResponse and contentType parameters, see <a href="#Test data">Test data</a>.
 
@@ -27,10 +27,10 @@ Regarding the [[rsimulator-core]] rootPath and rootRelativePath parameters, see 
 
 <a name="AspectJSimulatorAdapter">
 ##AspectJSimulatorAdapter
-The AspectJSimulatorAdapter class is to be seen as one of the two public interface of the rsimulator-aop.
+The AspectJSimulatorAdapter interface is to be seen as one of the two public interfaces of the rsimulator-aop.
 
 It supports simulation through AspectJ interceptions.
-When intercepting interfaces, no interface implementation is needed since the interface implementation is provided by the AspectJSimulatorAdapter together with simulation test data.
+When intercepting interfaces, no interface implementation is needed since the interface implementation is provided by the AspectJSimulatorAdapter implementation together with simulation test data.
 
 Regarding the [[rsimulator-core]] request, simulatorResponse and contentType parameters, see <a href="#Test data">Test data</a>.
 
