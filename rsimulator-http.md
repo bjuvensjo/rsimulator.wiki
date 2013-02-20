@@ -52,8 +52,8 @@ The main advantage of deploying it as the default web application is that the ap
 
 To give an example. If the tested application calls two services
 
-1. http://<rsimulator-http-host>:<rsimulator-http-port>/Payment/DomesticPayment/201012
-2. http://<rsimulator-http-host>:<rsimulator-http-port>/Account/CashAccount/200801
+1. http://&lt;rsimulator-http-host&gt;:&lt;rsimulator-http-port&gt;/Payment/DomesticPayment/201012
+2. http://&lt;rsimulator-http-host&gt;:&lt;rsimulator-http-port&gt;/Account/CashAccount/200801
 
 the rsimulator-http will recieve both request even though their contexts are different.
 
