@@ -16,6 +16,7 @@ It is typically used only from other modules of the rsimulator such as [[rsimula
 * <a href="#Hot deploy">Hot deploy</a>
 
 <a name="Simulator">
+
 ## Simulator ##
 The Simulator interface is the public interface of the rsimulator-core.
 Its one public method is declared:
@@ -34,9 +35,9 @@ where
 6. and the SimulatorResponse contains the matched response string and associated properties
 
 <a name="Test data">
-## Test data ##
+## Test data
 <a name="Structure and Naming">
-### Structure and Naming ###
+### Structure and Naming
 The test data is stored in ordinary files and folders.
 
 The root folder is the rootPath.
