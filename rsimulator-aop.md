@@ -8,13 +8,14 @@ Typical use cases are unit, system and performance tests as well as providing a 
 
 * <a href="#AopAllianceSimulator">AopAllianceSimulator</a>
 * <a href="#AspectJSimulatorAdapter">AspectJSimulatorAdapter</a>
-* <a href="#Test data">Test data</a>
+* <a href="#TestData">Test data</a>
 * <a href="#Properties">Properties</a>
 * <a href="#Configuration">Configuration</a>
-    * <a href="#Root path">Root path</a>
-    * <a href="#Root relative path">Root relative path</a>
+    * <a href="#RootPath">Root path</a>
+    * <a href="#RootRelativePath">Root relative path</a>
 
 <a name="AopAllianceSimulator">
+
 ## AopAllianceSimulator ##
 The AopAllianceSimulator is one of the two public interfaces of the rsimulator-aop.
 
@@ -26,6 +27,7 @@ Regarding the [[rsimulator-core]] request, simulatorResponse and contentType par
 Regarding the [[rsimulator-core]] rootPath and rootRelativePath parameters, see <a href="#Configuration">Configuration</a>.
 
 <a name="AspectJSimulatorAdapter">
+
 ## AspectJSimulatorAdapter ##
 The AspectJSimulatorAdapter is one of the two public interfaces of the rsimulator-aop.
 
@@ -36,7 +38,8 @@ Regarding the [[rsimulator-core]] request, simulatorResponse and contentType par
 
 Regarding the [[rsimulator-core]] rootPath and rootRelativePath parameters, see <a href="#Configuration">Configuration</a>.
 
-<a name="Test data">
+<a name="TestData">
+
 ## Test data ##
 The rsimulator-aop invokes the [[rsimulator-core]] with an xml representation of the method invocation parameters by utilizing [[XStream|http://xstream.codehaus.org]].
 The xml representation of the parameters is that of XStream, with the following addition
@@ -55,6 +58,7 @@ The test data requests of the above examples could for instance be
 The rsimulator-aop will always invoke rsimulator-core with with xml as value of the contentType parameter.
 
 <a name="Properties">
+
 ## Properties ##
 Properties can be used to add characteristics to a test that is not test data related.
 Typically, the use of them is a convenient way to achieve what could otherwise have been done with <a href="rsimulator-core#Scripting">Scripting</a>.
@@ -64,9 +68,11 @@ The rsimulator-aop does not support any properties of its own.
 See <a href="rsimulator-core#Properties">rsimulator-core Properties</a> for support of other properties.
 
 <a name="Configuration">
+
 ## Configuration ##
 
-<a name="Root path">
+<a name="RootPath">
+
 ### Root path ###
 The rootPath is configured through 
 
@@ -75,7 +81,8 @@ The rootPath is configured through
 
 When utilizing rsimulator-aop for unit tests, the most convenient way is to utilize provided methods that sets the rootPath to the directory that contains the compiled test class, given that the test data is structured so that is is placed in the same directory or a subdirectory.
 
-<a name="Root relative path">
+<a name="RootRelativePath">
+
 ### Root relative path ###
 The root relative path is configured through
 

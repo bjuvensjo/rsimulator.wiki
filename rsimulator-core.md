@@ -64,7 +64,7 @@ The test data files are request-response pairs and optionally also a properties 
 * Response - Exactly the same as the corresponding request file with "Request" replaced with "Response", e.g. GetDomesticPayment-200806-1-Response.xml, GetCustomer-200806-01-Response.txt
 * Properties - Exactly the same as the corresponding request file with "Request" replaced with "" and the file extension properties, e.g. GetDomesticPayment-200806-1-.properties, GetCustomer-200806-01-.properties
 
-<a name="Request Matching">
+<a name="RequestMatching">
 
 ### Request Matching ###
 The rsimulator-core recursively searches for a test data request matching the incoming request in the rootPath/rootRealtivePath folder and its subfolders. The response paired with the *first* matching request will be returned.
