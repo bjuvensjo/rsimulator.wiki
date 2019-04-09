@@ -9,12 +9,23 @@ The central module is the
 
 * [[rsimulator-core]]
 
-This is not used directly, but indirectly through the direct use of 
+This is typically not used directly, but indirectly through the direct use of 
 
 * [[rsimulator-aop]]
+* [[rsimulator-camel-direct]]
+* [[rsimulator-cxf-rt-transport]]
 * [[rsimulator-http]]
+* [[rsimulator-jms]]
+* [[rsimulator-socket]]
 
-that makes the rsimulator-core features available through http and aop mechanisms respectively.
+that makes the rsimulator-core features available through different protocols and mechanisms.
+
+The modules
+
+* [[rsimulator-proxy]]
+* [[rsimulator-recorder]]
+
+are utilies that can be used to achieve partial mocking and/or record a communication with real services that after recording can be mocked with the rsimulator.
 
 There following modules are intended to exemplify the use of the [[rsimulator-aop]] and [[rsimulator-http]]
 
