@@ -1,6 +1,6 @@
-#Home
+# Home #
 
-##Overview
+## Overview ##
 The rsimulator simulates Enterprise Information Systems (EIS)/"backend systems" and interface/class implementations.
 Its primary purpose is to be an easy to use lightweight development tool promoting productivity.
 Additionally, it can be used to performance tests and as a simulator of backend systems for a demo application.
@@ -21,7 +21,7 @@ There following modules are intended to exemplify the use of the [[rsimulator-ao
 * [[rsimulator-example-unittest]]
 * [[rsimulator-example-webapp]]
 
-## Resources
+##  Resources ##
 * [[Getting started]]
 * [[Why rsimulator]]
 * [[Documentation]]

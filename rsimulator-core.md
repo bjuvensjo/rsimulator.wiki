@@ -1,9 +1,7 @@
-#rsimulator-core
+# rsimulator-core #
 The rsimulator-core encapsulates all core simulation logic.
 
 It is typically used only from other modules of the rsimulator such as [[rsimulator-aop]] and [[rsimulator-http]] that enables simulation through AOP and HTTP respectively.
-
-It should be used if the rsimulator should be extended to support other "protocols", e.g. Socket connections, MQ etc.
 
 * <a href="#Simulator">Simulator</a>
 * <a href="#Test data">Test data</a>
@@ -18,13 +16,12 @@ It should be used if the rsimulator should be extended to support other "protoco
 * <a href="#Hot deploy">Hot deploy</a>
 
 <a name="Simulator">
-##Simulator
+## Simulator ##
 The Simulator interface is the public interface of the rsimulator-core.
 Its one public method is declared:
 
 ```java
-    SimulatorResponse service(String rootPath, String rootRelativePath, String request, String contentType) 
-        throws IOException;
+    Optional<SimulatorResponse> service(String rootPath, String rootRelativePath, String request, String contentType, Map<String, Object>... vars);
 ```
 
 where
@@ -33,12 +30,13 @@ where
 2. rootRelativePath is a path relative to the root which if specified limits the search to rootPath/rootRelativePath
 3. request is an incoming request for which a matching will be searched
 4. contentType is the content type of the request. Currently supported content types are txt and xml
-4. and the SimulatorResponse contains the response string and associated properties
+5. vars is a Map that can be used to communicate arbitrary values between scripts
+6. and the SimulatorResponse contains the matched response string and associated properties
 
 <a name="Test data">
-##Test data
+## Test data ##
 <a name="Structure and Naming">
-###Structure and Naming
+### Structure and Naming ###
 The test data is stored in ordinary files and folders.
 
 The root folder is the rootPath.
@@ -63,7 +61,7 @@ The test data files are request-response pairs and optionally also a properties 
 * Properties - Exactly the same as the corresponding request file with "Request" replaced with "" and the file extension properties, e.g. GetDomesticPayment-200806-1-.properties, GetCustomer-200806-01-.properties
 
 <a name="Request Matching">
-###Request Matching
+### Request Matching ###
 The rsimulator-core recursively searches for a test data request matching the incoming request in the rootPath/rootRealtivePath folder and its subfolders. The response paired with the *first* matching request will be returned.
 
 The rsimulator-core supports [[regular expressions|http://download.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html]] in the test data request. e.g. an incoming request
@@ -95,7 +93,7 @@ However, <a href="#Scripting">Scripting</a> can be used to complement the regula
 *Tip: Use regular expression wildcards with some caution...*
 
 <a name="Response Replacement">
-###Response Replacement
+### Response Replacement ###
 The rsimulator-core supports regular expression capturing groups, e.g. an incoming request
 
 ```text
@@ -121,7 +119,7 @@ will return
 ```
 
 <a name="Properties">
-### Properties
+###  Properties ###
 Properties can be used to add characteristics to a test that is not test data related.
 Typically, the use of them is a convenient way to achieve what could otherwise have been done with <a href="#Scripting">Scripting</a>.
 
@@ -132,11 +130,11 @@ The properties supported by rsimulator-core are
 See [[rsimulator-http]] and [[rsimulator-aop]] for support of other properties.
 
 <a name="Encoding">
-###Encoding
+### Encoding ###
 All test data files must be UTF-8 encoded.
 
 <a name="Test data generation">
-###Test data generation
+### Test data generation ###
 Some tips for generating test data:
 
 1. Use already existing request-responses of the same type as templates
@@ -148,7 +146,7 @@ Some tips for generating test data:
 Of course, above is only tips. Use whatever means that suits the needs the best.
 
 <a name="Scripting">
-##Scripting
+## Scripting ##
 The rsimulator-core supports extension points through scripts invoced from the SimulatorScriptInterceptor.
 
 The SimulatorScriptInterceptor is an interceptor that supports Groovy scripts intercepting invocations of
@@ -163,19 +161,20 @@ The following scripts are supported:
 
 All script have a Map<String, Object> available through the variable vars. The keys
 
-* contentType
-* simulatorResponse
-* request
-* rootPath
-* rootRelativePath
+ * contentType
+ * exception
+ * rootPath
+ * rootRelativePath
+ * simulatorRequest
+ * simulatorResponseOptional
 
-can be used to access invocation arguments and return value.
+can be used to access and update invocation arguments and return value.
 In addition, the map can be used to communicate arbitrary objects between the Groovy scripts.
 
 If a script sets a SimulatorResponse in the vars map, this SimulatorResponse is directly returned.
 
 <a name="Configuration">
-##Configuration
+## Configuration ##
 The rsimulator-core distribution includes a rsimulator-default.properties file containing the property:
 
 ```text
@@ -193,6 +192,6 @@ From a usage perspective, the effect of this configuration is that the <a href="
 A possible use case for this configuration could be performance tests.
 
 <a name="Hot deploy">
-##Hot deploy
+## Hot deploy ##
 All changes of test data and configuration are hot deployed, i.e. no restart of anything is needed.
 Nevertheless, one needs to be aware that this behaviour can be disabled through <a href="#Configuration">Configuration</a>.
