@@ -35,9 +35,12 @@ where
 6. and the SimulatorResponse contains the matched response string and associated properties
 
 <a name="Test data">
-## Test data
+
+## Test data ##
+
 <a name="Structure and Naming">
-### Structure and Naming
+
+### Structure and Naming ###
 The test data is stored in ordinary files and folders.
 
 The root folder is the rootPath.
@@ -62,6 +65,7 @@ The test data files are request-response pairs and optionally also a properties 
 * Properties - Exactly the same as the corresponding request file with "Request" replaced with "" and the file extension properties, e.g. GetDomesticPayment-200806-1-.properties, GetCustomer-200806-01-.properties
 
 <a name="Request Matching">
+
 ### Request Matching ###
 The rsimulator-core recursively searches for a test data request matching the incoming request in the rootPath/rootRealtivePath folder and its subfolders. The response paired with the *first* matching request will be returned.
 
@@ -94,6 +98,7 @@ However, <a href="#Scripting">Scripting</a> can be used to complement the regula
 *Tip: Use regular expression wildcards with some caution...*
 
 <a name="Response Replacement">
+
 ### Response Replacement ###
 The rsimulator-core supports regular expression capturing groups, e.g. an incoming request
 
@@ -120,7 +125,8 @@ will return
 ```
 
 <a name="Properties">
-###  Properties ###
+
+### Properties ###
 Properties can be used to add characteristics to a test that is not test data related.
 Typically, the use of them is a convenient way to achieve what could otherwise have been done with <a href="#Scripting">Scripting</a>.
 
@@ -131,10 +137,12 @@ The properties supported by rsimulator-core are
 See [[rsimulator-http]] and [[rsimulator-aop]] for support of other properties.
 
 <a name="Encoding">
+
 ### Encoding ###
 All test data files must be UTF-8 encoded.
 
 <a name="Test data generation">
+
 ### Test data generation ###
 Some tips for generating test data:
 
@@ -147,6 +155,7 @@ Some tips for generating test data:
 Of course, above is only tips. Use whatever means that suits the needs the best.
 
 <a name="Scripting">
+
 ## Scripting ##
 The rsimulator-core supports extension points through scripts invoced from the SimulatorScriptInterceptor.
 
@@ -175,6 +184,7 @@ In addition, the map can be used to communicate arbitrary objects between the Gr
 If a script sets a SimulatorResponse in the vars map, this SimulatorResponse is directly returned.
 
 <a name="Configuration">
+
 ## Configuration ##
 The rsimulator-core distribution includes a rsimulator-default.properties file containing the property:
 
@@ -193,6 +203,7 @@ From a usage perspective, the effect of this configuration is that the <a href="
 A possible use case for this configuration could be performance tests.
 
 <a name="Hot deploy">
+
 ## Hot deploy ##
 All changes of test data and configuration are hot deployed, i.e. no restart of anything is needed.
 Nevertheless, one needs to be aware that this behaviour can be disabled through <a href="#Configuration">Configuration</a>.
