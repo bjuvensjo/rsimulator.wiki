@@ -4,16 +4,16 @@ The rsimulator-core encapsulates all core simulation logic.
 It is typically used only from other modules of the rsimulator such as [[rsimulator-aop]] and [[rsimulator-http]] that enables simulation through AOP and HTTP respectively.
 
 * <a href="#Simulator">Simulator</a>
-* <a href="#Test data">Test data</a>
-    * <a href="#Structure and Naming">Structure and Naming</a>
-    * <a href="#Request Matching">Request Matching</a>
-    * <a href="#Response Replacement">Response Replacement</a>
+* <a href="#TestData">Test data</a>
+    * <a href="#StructureAndNaming">Structure and Naming</a>
+    * <a href="#RequestMatching">Request Matching</a>
+    * <a href="#ResponseReplacement">Response Replacement</a>
     * <a href="#Properties">Properties</a>
     * <a href="#Encoding">Encoding</a>
-    * <a href="#Test data generation">Test data generation</a>
+    * <a href="#TestDataGeneration">Test data generation</a>
 * <a href="#Scripting">Scripting</a>
 * <a href="#Configuration">Configuration</a>
-* <a href="#Hot deploy">Hot deploy</a>
+* <a href="#HotDeploy">Hot deploy</a>
 
 <a name="Simulator">
 
@@ -34,11 +34,11 @@ where
 5. vars is a Map that can be used to communicate arbitrary values between scripts
 6. and the SimulatorResponse contains the matched response string and associated properties
 
-<a name="Test data">
+<a name="TestData">
 
 ## Test data ##
 
-<a name="Structure and Naming">
+<a name="StructureAndNaming">
 
 ### Structure and Naming ###
 The test data is stored in ordinary files and folders.
@@ -97,7 +97,7 @@ However, <a href="#Scripting">Scripting</a> can be used to complement the regula
 
 *Tip: Use regular expression wildcards with some caution...*
 
-<a name="Response Replacement">
+<a name="ResponseReplacement">
 
 ### Response Replacement ###
 The rsimulator-core supports regular expression capturing groups, e.g. an incoming request
@@ -141,7 +141,7 @@ See [[rsimulator-http]] and [[rsimulator-aop]] for support of other properties.
 ### Encoding ###
 All test data files must be UTF-8 encoded.
 
-<a name="Test data generation">
+<a name="TestDataGeneration">
 
 ### Test data generation ###
 Some tips for generating test data:
@@ -202,7 +202,7 @@ Of course, the only reason for doing this is to enable simulatorCache, i.e.
 From a usage perspective, the effect of this configuration is that the <a href="#Hot deploy">Hot deploy</a> is disabled and the rsimulator-core performance is boosted.
 A possible use case for this configuration could be performance tests.
 
-<a name="Hot deploy">
+<a name="HotDeploy">
 
 ## Hot deploy ##
 All changes of test data and configuration are hot deployed, i.e. no restart of anything is needed.
