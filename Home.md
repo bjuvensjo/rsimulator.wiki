@@ -1,9 +1,10 @@
 # Home #
 
 ## Overview ##
-The rsimulator simulates services and interface/class implementations.
+The rsimulator simulates (fake/stub/mock) services and interface/class implementations.
 Its primary purpose is to be an easy to use lightweight development tool promoting productivity.
 Additionally, it can be used to performance tests and as a simulator of backend systems for a demo application.
+It can be used as a library by any JVM application, or run as a standalone process.
 
 ### The rsimulator simulates APIs ###
 
@@ -40,7 +41,7 @@ Additionally, it can be used to performance tests and as a simulator of backend 
 * Free and Open Source
 * MIT (permissive)
 
-It can be used as a library by any JVM application, or run as a standalone process either on the same host as the system under test or a remote server.
+## Modules ##
 
 The central module is the
 
@@ -62,9 +63,9 @@ The modules
 * [[rsimulator-proxy]]
 * [[rsimulator-recorder]]
 
-are utilies that can be used to achieve partial mocking and/or record a communication with real services that after recording can be mocked with the rsimulator.
+are utilies that can be used to achieve partial mocking and/or record a communication with real services that after recording can be used in simulation.
 
-There following modules are intended to exemplify the use of the [[rsimulator-aop]] and [[rsimulator-http]]
+There following modules are intended to examplify the use of the [[rsimulator-aop]] and [[rsimulator-http]]
 
 * [[rsimulator-example-unittest]]
 * [[rsimulator-example-webapp]]
