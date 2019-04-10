@@ -6,5 +6,3 @@ It is typically used to test a http(s) camel integration without actually making
 
 For example usages see the tests in the component, especially [DirectComponentTest](https://github.com/bjuvensjo/rsimulator/blob/master/rsimulator-camel-direct/src/test/java/com/github/bjuvensjo/rsimulator/camel/direct/DirectComponentTest.groovy)
 
-
-
