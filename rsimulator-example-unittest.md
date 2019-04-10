@@ -1,5 +1,6 @@
 # rsimulator-example-unittest #
-The rsimulator-example-unittest contains examples of how to utilize the rsimulator for unit tests.
+The rsimulator-example-unittest contains some examples of how to utilize the rsimulator for unit tests.
+Actually, the best and most updated examples is the tests of the different modules.
 
 Examples include usage of
 
