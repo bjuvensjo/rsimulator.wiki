@@ -3,7 +3,7 @@
 ## Overview ##
 The rsimulator simulates (fake/stub/mock) services and interface/class implementations.
 Its primary purpose is to be an easy to use lightweight development tool promoting productivity.
-Additionally, it can be used to performance tests and as a simulator of backend systems for a demo application.
+Additionally, it can be used to performance tests and as a simulator of backend systems in a sandbox or for a demo application.
 It can be used as a library by any JVM application, or run as a standalone process.
 
 ### The rsimulator simulates APIs ###
